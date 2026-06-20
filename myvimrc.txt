@@ -1,0 +1,66 @@
+" must source (:so) and then run :PlugInstall
+call plug#begin()
+Plug 'preservim/nerdtree'	
+Plug 'prabirshrestha/vim-lsp'
+Plug 'mattn/vim-lsp-settings'
+Plug 'pangloss/vim-javascript'
+Plug 'maxmellon/vim-jsx-pretty'
+Plug 'vim-python/python-syntax'
+Plug 'srcery-colors/srcery-vim'
+Plug 'vim-airline/vim-airline'
+let g:lsp_diagnostics_virtual_text_enabled=0
+let g:python_highlight_all=1
+call plug#end()
+
+command Errors LspDocumentDiagnostics
+command Format LspDocumentFormat
+
+syntax on
+filetype plugin on
+set fileformat=unix
+set encoding=UTF-8
+
+au BufNewFile,BufRead *.py
+	\ set tabstop=4 |
+	\ set softtabstop=4 |
+	\ set shiftwidth=4 |
+
+set tabstop=2
+set softtabstop=2
+set shiftwidth=2
+set autoindent
+"set smartindent
+"set smarttab
+"set expandtab
+set nowrap
+set list
+set listchars=eol:.,tab:>-,trail:~,extends:>,precedes:<
+
+set cursorline
+set number
+set relativenumber
+set scrolloff=8
+set signcolumn=yes
+colorscheme wildcharm
+
+set laststatus=2
+
+set showcmd
+set conceallevel=1
+
+set noswapfile
+set nobackup
+set undodir=~/.vim/undodir
+set undofile
+set clipboard=unnamedplus
+
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+
+set mouse=a
+let &t_SI = "\e[6 q"
+let &t_EI = "\e[2 q"
+map <C-n> :NERDTreeToggle<CR>
+vnoremap <leader>y :w !xclip -selection clipboard<CR><CR>
